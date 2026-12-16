@@ -1,0 +1,35 @@
+GUIA: DATOS COMPARTIDOS CON TU CUENTA DE GOOGLE (una sola vez, ~15 minutos)
+
+La app guarda cada dato como un archivo en tu Google Drive (lgb-soporte.json, lgb-cambio.json,
+lgb-reinc.json, lgb-opex.json). Drive conserva el historial de versiones de cada uno.
+
+A) CREAR EL PERMISO DE LA APP (Google Cloud, gratis)
+ 1. Entra a https://console.cloud.google.com con tu cuenta y crea un proyecto ("Actas LGB").
+ 2. APIs y servicios > Biblioteca: activa "Google Drive API" y "Google Picker API".
+ 3. APIs y servicios > Pantalla de consentimiento de OAuth: tipo "Externo", escribe nombre de la app y tu correo.
+    En "Permisos" agrega solo: .../auth/drive.file (no requiere verificación de Google).
+    Pulsa "Publicar aplicación" (así no caduca a los 7 días). Si prefieres dejarla en "Pruebas",
+    agrega como "usuarios de prueba" los correos de quienes la usarán.
+ 4. Credenciales > Crear credenciales > ID de cliente de OAuth > Aplicación web.
+    En "Orígenes autorizados de JavaScript" escribe la dirección donde publicarás la app
+    (ej. https://actas-lgb.netlify.app).  Copia el ID de cliente.
+ 5. Solo si compartirás con otras personas: Credenciales > Crear credenciales > Clave de API
+    (restríngela a tu dirección web y a Picker API). El "appId" es el número de proyecto
+    (Configuración del proyecto > Número de proyecto).
+
+B) CONFIGURAR Y PUBLICAR
+ 6. Abre app/config.js, borra "//" de la última línea y rellena:
+    window.NUBE={googleClientId:'...apps.googleusercontent.com',googleApiKey:'AIza...',googleAppId:'123456789012'};
+ 7. Publica la carpeta "app" en un hosting con HTTPS (Netlify Drop, Cloudflare Pages, GitHub Pages)
+    con la MISMA dirección del paso 4.
+
+C) USO
+ - Tú (primera persona): abres la app, "Entrar con Google", eliges "Soy la primera persona".
+   Carga actas base y OPEX; los archivos aparecen en tu Drive.
+ - Otras personas: en tu Drive selecciona los archivos lgb-*.json > Compartir > su correo > Editor.
+   Ellas abren la app, entran con su Google, eligen "Ya existen" y marcan los archivos compartidos
+   (solo la primera vez).
+ - Si dos personas guardan casi a la vez, la app avisa y pide actualizar.
+
+Privacidad: el permiso drive.file solo deja a la app ver los archivos lgb-* que creó o que elegiste.
+No puede leer el resto de tu Drive.

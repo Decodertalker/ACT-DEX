@@ -1,0 +1,20 @@
+GUIA RÁPIDA: DATOS COMPARTIDOS CON SUPABASE (una sola vez, ~10 minutos)
+
+1. Entra a https://supabase.com, crea cuenta y un proyecto nuevo (plan Free). Guarda la contraseña de la base de datos.
+2. Menú izquierdo > SQL Editor > New query. Pega TODO el contenido de supabase.sql y pulsa Run.
+3. Authentication > Providers > Email: deja activado "Email" y DESACTIVA "Allow new users to sign up"
+   (así solo entran las personas que tú crees). Desactiva también "Confirm email".
+4. Authentication > Users > Add user > Create new user: escribe correo y contraseña de cada persona
+   (tú y quienes usarán la app). Marca "Auto Confirm User".
+5. Project Settings > API: copia "Project URL" y la clave "anon public".
+   (NUNCA uses ni compartas la clave "service_role".)
+6. Abre el archivo app/config.js y rellena:   window.NUBE={url:'https://xxxx.supabase.co',clave:'eyJ...'};
+7. Publica la carpeta "app" en un hosting con HTTPS (Netlify Drop, Cloudflare Pages, GitHub Pages...).
+   Abre la dirección desde cualquier equipo o teléfono e inicia sesión.
+
+Primera vez: entra con tu usuario desde el equipo donde ya cargaste actas/OPEX; esos datos
+se suben solos a la nube. Después los demás equipos los verán al iniciar sesión.
+
+Seguridad: cada persona entra con su correo y contraseña; los datos solo se leen con sesión iniciada
+(Row Level Security). Supabase guarda además las últimas 30 versiones de cada dato.
+Puedes cambiar tu contraseña con el botón "Contraseña" de la app.

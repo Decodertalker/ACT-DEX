@@ -1,0 +1,18 @@
+﻿ACTAS LGB - PILOTO
+
+PROBAR RÁPIDO
+  Abre "Actas LGB (abrir con doble clic).html" con Chrome o Edge. Funciona sin internet.
+
+PUBLICAR EN LA WEB
+  Sube la carpeta "app" a cualquier hosting web con HTTPS. Al abrirla, el navegador la guarda
+  y después funciona sin internet.
+
+USO
+  1. Carga una sola vez las 2 actas y el control de reincidencias.
+  2. Sube el Excel del período.
+  3. Revisa la vista previa de las actas.
+  4. Descarga las actas y el control de reincidencias.
+
+IMPORTANTE
+  Los datos quedan en este navegador. Guarda una copia del control de reincidencias
+  después de cada período. La versión de doble clic y la instalada guardan por separado.
