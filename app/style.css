@@ -1,0 +1,21 @@
+:root{--rojo:#c8102e;--fondo:#f5f5f7;--caja:#fff;--texto:#1d1d1f;--linea:#ddd}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--fondo);color:var(--texto)}
+[hidden]{display:none!important}
+header{background:var(--rojo);color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center}
+header span{margin-left:auto;font-size:13px}header button{background:transparent;color:#fff;border-color:#fff}
+nav{display:flex;background:#fff;border-bottom:1px solid var(--linea);overflow-x:auto;position:sticky;top:0;z-index:2}
+nav button{flex:1;border:0;border-bottom:3px solid transparent;border-radius:0;padding:12px}nav .activo{border-bottom-color:var(--rojo);color:var(--rojo);font-weight:600}
+section,#avisoKpi{max-width:1000px;margin:12px auto;padding:0 10px}
+.caja{background:var(--caja);border:1px solid var(--linea);border-radius:12px;padding:14px;margin:12px auto;max-width:1000px}
+#login{max-width:380px;margin-top:40px}h2{margin:0 0 10px;font-size:18px}h3{margin:14px 0 6px;font-size:15px;color:var(--rojo)}
+label{display:block;margin:8px 0}input,textarea,select{display:block;width:100%;padding:9px;border:1px solid #bbb;border-radius:8px;font:inherit;background:#fff}
+input[type=radio],input[type=checkbox]{display:inline;width:auto;margin-right:6px}
+button{font:inherit;padding:8px 14px;border:1px solid var(--rojo);background:#fff;color:var(--rojo);border-radius:8px;cursor:pointer;margin:3px 3px 3px 0}
+button.primario{background:var(--rojo);color:#fff}button:disabled{opacity:.45;cursor:default}
+.aviso{background:#fff4ce;border:1px solid #e8c547;border-radius:10px;padding:10px 12px;margin:10px auto}
+.error{color:var(--rojo)}
+.tabla{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+th,td{border:1px solid var(--linea);padding:5px 7px;text-align:left;white-space:nowrap}th{background:#f0f0f0}td.n,th.n{text-align:right}
+tr.nopago td{background:#fdecee}
+.item{cursor:pointer}.item small{color:#666;display:block}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;max-width:90vw;z-index:9}

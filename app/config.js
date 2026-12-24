@@ -1,5 +1,3 @@
-/* Pega aquí los datos de tu proyecto Supabase (Project Settings > API).
-   Solo la URL y la clave "anon public". NUNCA la clave "service_role". */
-window.NUBE={url:'',clave:''};   // opción Supabase
-/* Opción Google Drive (en lugar de Supabase): rellena googleClientId (y para compartir con otras personas, googleApiKey y googleAppId). */
-// window.NUBE={googleClientId:'xxxx.apps.googleusercontent.com',googleApiKey:'AIza...',googleAppId:'123456789012'};
+// La clave publishable es publica por diseño: los datos estan protegidos por RLS. Nunca pongas aqui la secret.
+export const SUPABASE_URL = 'https://gwnyqroqgfyscygsjjlg.supabase.co';
+export const SUPABASE_KEY = 'sb_publishable_0lEcmtDUC99Z5jIz7OTW0w_7Qmc6ejP';

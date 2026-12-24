@@ -1,22 +1,2 @@
-{
- "name": "Actas LGB",
- "short_name": "Actas LGB",
- "start_url": "./",
- "scope": "./",
- "display": "standalone",
- "background_color": "#f4f5f7",
- "theme_color": "#e14016",
- "lang": "es",
- "icons": [
-  {
-   "src": "icono-192.png",
-   "sizes": "192x192",
-   "type": "image/png"
-  },
-  {
-   "src": "icono-512.png",
-   "sizes": "512x512",
-   "type": "image/png"
-  }
- ]
-}
+{"name":"Actas LGB Zona Norte","short_name":"Actas LGB","start_url":"./","display":"standalone","background_color":"#f5f5f7","theme_color":"#c8102e",
+"icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}

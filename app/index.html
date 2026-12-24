@@ -1,119 +1,91 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Actas LGB</title><meta name="theme-color" content="#e14016">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png">
-<style>
-:root{--rojo:#e14016;--rojo2:#b8300f;--fondo:#f4f5f7;--tinta:#1c1e28;--gris:#6f7285;--linea:#e3e5ec;--ok:#0a7c42;--okbg:#ebf7f2;--malbg:#fdeee9}
-*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--tinta);font:15px/1.45 Roboto,"Segoe UI",system-ui,sans-serif}
-header{background:var(--rojo);color:#fff;padding:14px 20px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 6px #0003}
-header h1{font-size:19px;margin:0;flex:1}header small{opacity:.9}
-main{max-width:1180px;margin:0 auto;padding:16px}
-section{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:18px;margin-bottom:14px}
-h2{font-size:16px;margin:0 0 4px;display:flex;gap:10px;align-items:center}
-h2 b{background:var(--rojo);color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:13px}
-p{margin:4px 0 12px;color:var(--gris)}
-button,.btn{background:var(--rojo);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:600 14px inherit;font-family:inherit;cursor:pointer;display:inline-block}
-button:hover,.btn:hover{background:var(--rojo2)}button.sec,.btn.sec{background:#fff;color:var(--rojo);border:1px solid var(--rojo)}
-button:disabled{opacity:.45;cursor:default}input[type=file]{display:none}
-input,select{font:inherit;border:1px solid var(--linea);border-radius:8px;padding:6px 8px;background:#fff;color:inherit}
-.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.chip{border:1px solid var(--linea);border-radius:20px;padding:4px 12px;font-size:13px}.chip.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.chip.mal{background:var(--malbg);border-color:var(--rojo);color:var(--rojo2)}
-.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
-.tarjetas div{border:1px solid var(--linea);border-radius:10px;padding:10px 14px}.tarjetas strong{display:block;font-size:24px}
-.tabla{overflow:auto;max-height:440px;border:1px solid var(--linea);border-radius:10px}
-table{border-collapse:collapse;width:100%;font-size:13px}th{position:sticky;top:0;background:var(--tinta);color:#fff;text-align:left;font-weight:600}
-th,td{padding:7px 8px;border-bottom:1px solid var(--linea);white-space:nowrap;vertical-align:middle}tr.no{background:var(--malbg)}
-td input[type=text]{width:190px}td input.km{width:64px}
-.aviso{background:var(--malbg);border-left:4px solid var(--rojo);padding:8px 12px;border-radius:6px;margin:8px 0}
-.listo{background:var(--okbg);border-left:4px solid var(--ok);padding:8px 12px;border-radius:6px;margin:8px 0}
-.pestanas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.pestanas button{background:#fff;color:var(--tinta);border:1px solid var(--linea)}.pestanas button.activa{background:var(--tinta);color:#fff;border-color:var(--tinta)}
-.pestanas.sub button{font-size:12px;padding:6px 10px}
-#visor{margin-top:10px;background:#d9dbe2;border-radius:10px;padding:12px;max-height:75vh;overflow:auto}
-.marco{margin:0 auto;overflow:hidden;background:#fff;box-shadow:0 2px 10px #0003}
-.hoja{position:relative;background:#fff;transform-origin:0 0;overflow:hidden}.hoja *{box-sizing:border-box}
-#login{position:fixed;inset:0;background:#f4f5f7;z-index:99;display:flex;align-items:center;justify-content:center;padding:16px}
-#login form{background:#fff;border-radius:12px;box-shadow:0 4px 24px #0002;padding:24px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px}
-#login h2{margin:0;color:#e14016;font-size:20px}#login p{margin:0;color:#555;font-size:14px}#login label{display:flex;flex-direction:column;gap:4px;font-size:13px}
-#login input{padding:10px;border:1px solid #ccc;border-radius:6px;font-size:16px}#lgM{color:#b00020;font-size:13px;min-height:16px}
-#bannerNube{background:#fff7e6;border-left:4px solid #e08a00;padding:10px 14px;display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:50}#bannerNube span{flex:1}
-#estNube{font-size:12px;opacity:.9;margin-left:auto;margin-right:8px}
-@media(max-width:700px){header{flex-wrap:wrap;gap:6px}.nav{overflow-x:auto}table{font-size:12px}.tarjetas{grid-template-columns:1fr 1fr!important}}
-.nav{display:flex;gap:6px;max-width:1180px;margin:12px auto 0;padding:0 16px}
-.nav button{background:#fff;color:var(--tinta);border:1px solid var(--linea)}.nav button.activa{background:var(--tinta);color:#fff;border-color:var(--tinta)}
-#bannerResp{max-width:1148px;margin:12px auto 0;background:#fff7e6;border-left:4px solid #e08a00;border-radius:6px;padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}#bannerResp span{flex:1}
-.ox-tot{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.ox-tot div{border:1px solid var(--linea);border-radius:10px;padding:8px 14px}.ox-tot span{display:block;font-size:12px;color:var(--gris)}.ox-tot strong{font-size:20px}
-#oxTabla input{padding:4px 6px;border-radius:6px}#oxTabla input.mal{border-color:var(--rojo);background:var(--malbg)}#oxTabla input.dup{border-color:#e08a00;background:#fff7e6}
-#oxTabla td.num{text-align:right;font-variant-numeric:tabular-nums}#oxTabla td.acc{white-space:nowrap}
-button.mini{padding:2px 7px;font-size:13px;background:#fff;color:var(--gris);border:1px solid var(--linea);margin-right:3px}button.mini:hover{background:var(--malbg);color:var(--rojo2)}
-textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,Consolas,monospace;border:1px solid var(--linea);border-radius:8px;padding:8px}
-.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-input[type=password]{font:inherit;border:1px solid var(--linea);border-radius:8px;padding:6px 8px;width:100%;margin:4px 0}
-#oxTabla th{z-index:1}
-[hidden]{display:none!important}
-</style></head><body>
-<header><h1>Actas LGB <small>· Zona Norte (v5)</small></h1><span id="estNube"></span><button id="clv" class="sec" hidden>Contraseña</button><button id="sal" class="sec" hidden>Salir</button><button id="instalar" class="sec" hidden>Instalar</button></header>
-<nav class="nav" id="nav"><button data-v="actas" class="activa">Actas</button><button data-v="opex">OPEX / CAPEX</button><button data-v="resp">Respaldo</button><button data-v="usr" id="navUsr" hidden>Usuarios</button></nav>
-<div id="bannerResp" hidden><span></span><button id="irResp">Hacer respaldo</button></div>
-<main>
-<div id="vActas">
-<section><h2><b>1</b>Archivos base</h2>
-<p>Solo la primera vez: selecciona juntos las <strong>2 actas</strong> (soporte y cambio de equipo) y el <strong>control de reincidencias</strong>. Quedan guardados en esta computadora.</p>
-<div class="fila"><label class="btn">Cargar archivos base<input type="file" id="fBase" accept=".xlsx" multiple></label>
-<span class="chip" id="cSop"></span><span class="chip" id="cCam"></span><span class="chip" id="cRei"></span>
-<button class="sec" id="bajarRei">Descargar control de reincidencias</button></div><div id="msgBase"></div></section>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c8102e">
+<meta name="robots" content="noindex">
+<title>Actas LGB Zona Norte</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>Actas LGB · Zona Norte</strong><span id="estado"></span><button id="salir" hidden>Salir</button></header>
 
-<section><h2><b>2</b>Datos del período</h2>
-<p>Sube el Excel con las órdenes (tu formato de ejemplo o la plantilla).</p>
-<div class="fila"><label class="btn">Subir Excel del período<input type="file" id="fDatos" accept=".xlsx,.xls"></label><button class="sec" id="plantilla">Descargar plantilla</button><span id="nomDatos"></span></div>
-<div class="fila" style="margin-top:12px">
-<label>Período <select id="pN"><option value="1">1.º (01-10)</option><option value="2">2.º (11-20)</option><option value="3">3.º (21-fin)</option></select></label>
-<label>Mes <select id="pM"></select></label><label>Año <input id="pA" type="number" style="width:90px"></label></div>
-<p style="margin:10px 0 0">La fecha de las actas es la del día en que las generas.</p><div id="msgDatos"></div></section>
+<section id="login" class="caja" hidden>
+  <h2>Entrar</h2>
+  <form id="formLogin">
+    <label>Correo <input type="email" id="correo" required autocomplete="username"></label>
+    <label>Contraseña <input type="password" id="clave" required autocomplete="current-password"></label>
+    <button class="primario">Entrar</button>
+    <p id="errorLogin" class="error"></p>
+  </form>
+</section>
 
-<section id="s3" hidden><h2><b>3</b>Vista previa y descarga</h2>
-<p>Revisa las actas antes de descargarlas. El período se guarda en el control de reincidencias solo cuando descargas.</p>
-<div id="avisos"></div><div id="msgGen"></div>
-<div class="pestanas" id="tabActas"></div><div class="pestanas sub" id="tabHojas"></div>
-<div id="visor"></div>
-<div class="fila" id="descargas" style="margin-top:14px"></div></section>
+<div id="app" hidden>
+  <nav>
+    <button data-v="generar" class="activo">Generar</button>
+    <button data-v="historial">Historial</button>
+    <button data-v="kpi">KPI</button>
+    <button data-v="importar">Importar</button>
+    <button data-v="ajustes">Ajustes</button>
+  </nav>
+  <div id="avisoKpi" class="aviso" hidden></div>
+
+  <section data-s="generar">
+    <div class="caja">
+      <h2>Nuevo período</h2>
+      <p><a href="plantilla.xlsx" download="Plantilla Actas LGB.xlsx">Descargar plantilla</a></p>
+      <label>Excel del período <input type="file" id="entrada" accept=".xlsx"></label>
+    </div>
+    <div id="resultado"></div>
+  </section>
+
+  <section data-s="historial" hidden>
+    <div class="caja"><input type="search" id="buscar" placeholder="Buscar período, teléfono, cliente, orden o comentario"></div>
+    <div id="lista"></div>
+  </section>
+
+  <section data-s="kpi" hidden>
+    <form id="formKpi" class="caja">
+      <h2>KPI del mes</h2>
+      <label>Mes <input type="month" id="kMes" required></label>
+      <label>Base % <input type="number" id="k0" step="0.01" min="0" max="100" required></label>
+      <label>Tiempo de respuesta % <input type="number" id="k1" step="0.01" min="0" max="100" required></label>
+      <label>Calidad técnica % <input type="number" id="k2" step="0.01" min="0" max="100" required></label>
+      <label>Calidad de servicio % <input type="number" id="k3" step="0.01" min="0" max="100" required></label>
+      <button class="primario">Guardar KPI</button>
+    </form>
+    <div id="listaKpi"></div>
+  </section>
+
+  <section data-s="importar" hidden>
+    <div class="caja">
+      <h2>Importar actas anteriores</h2>
+      <p>Selecciona una o varias actas (soporte y cambio de equipo). Sus teléfonos alimentan las reincidencias.</p>
+      <input type="file" id="actas" accept=".xlsx" multiple>
+    </div>
+    <div id="previaImportar"></div>
+  </section>
+
+  <section data-s="ajustes" hidden>
+    <div class="caja">
+      <h2>Plantillas de acta</h2>
+      <p>Sube una acta real de cada tipo. Se le quitan las hojas ocultas y se guarda en tu Supabase (no en GitHub).</p>
+      <label>Plantillas <input type="file" id="plantillas" accept=".xlsx" multiple></label>
+      <p id="estadoPlantillas"></p>
+    </div>
+    <div class="caja">
+      <h2>Datos</h2>
+      <button id="sincronizar">Sincronizar ahora</button>
+      <button id="descargarReinc">Descargar reincidencias (Excel)</button>
+    </div>
+  </section>
 </div>
-
-<div id="vOpex" hidden>
-<section id="oxVacio"><h2>Control OPEX y CAPEX variable</h2>
-<p>Carga una sola vez tu archivo <strong>Información OPEX y CAPEX VARIABLE</strong> (hoja «CONTROL DE PAGOS»). Después lo vas llenando cada mes aquí, pegando desde Excel.</p>
-<label class="btn">Cargar archivo de control<input type="file" id="fOpex" accept=".xlsx"></label></section>
-<section id="oxPanel" hidden><h2>Control OPEX y CAPEX variable</h2>
-<p id="oxArchivo"></p>
-<div class="cols2"><div><strong>Pegar desde Excel</strong>
-<p style="margin:2px 0 6px">Copia las filas en Excel (con o sin encabezados) y pégalas aquí; se agregan al final. También puedes pegar directo sobre la tabla: se llena desde la celda donde estés.</p>
-<textarea id="oxPegar" placeholder="Pega aquí las filas copiadas de Excel (Ctrl+V)"></textarea>
-<div class="fila" style="margin-top:8px"><button id="oxPegarBtn">Agregar filas pegadas</button><button class="sec" id="oxNueva">+ Fila vacía</button></div></div>
-<div><strong>Archivo</strong><p style="margin:2px 0 6px">El monto en córdobas se calcula solo con el tipo de cambio del archivo. Al descargar se conserva el formato de tu Excel.</p>
-<div class="fila"><button id="oxBajar">⬇ Descargar control actualizado</button><label class="btn sec">Reemplazar archivo<input type="file" id="fOpex2" accept=".xlsx"></label></div></div></div>
-<div id="oxMsg"></div>
-<div class="fila" style="margin-top:12px"><select id="oxMes"></select><select id="oxEst"></select><input id="oxBuscar" type="search" placeholder="Buscar…" style="min-width:200px"></div>
-<div class="ox-tot" id="oxTot"></div>
-<div class="tabla" style="max-height:60vh"><table id="oxTabla"></table></div><datalist id="oxEstados"></datalist></section>
-</div>
-
-<div id="vUsr" hidden><section><h2>Usuarios con acceso</h2>
-<p>Cada usuario entra con su cuenta de Google. Al agregarlo, la app comparte con él los archivos de datos (permiso de editor) y Google le envía un aviso por correo. La primera vez que entre, deberá elegir "Ya existen" y marcar los archivos compartidos. Solo el dueño de los archivos puede agregar o quitar usuarios.</p>
-<div class="fila"><input id="uCorreo" type="email" placeholder="correo@gmail.com" style="flex:1;min-width:200px;padding:9px;border:1px solid #ccc;border-radius:6px"><button id="uAgregar">Agregar usuario</button></div>
-<div id="uMsg"></div><div id="uLista"></div></section></div>
-<div id="vResp" hidden>
-<section><h2>Respaldo de tus datos</h2>
-<p id="rTexto">Los datos viven solo en este navegador. El respaldo cifrado reúne las actas base, el control de reincidencias y el control OPEX/CAPEX en un solo archivo, protegido con contraseña (AES-256). Sin la contraseña nadie puede abrirlo, ni nosotros.</p>
-<div class="tarjetas"><div><span>Último respaldo</span><strong id="rUltimo" style="font-size:18px"></strong></div><div><span>Estado</span><strong style="font-size:18px"><span class="chip" id="rEstado"></span></strong></div><div><span>Protección del navegador</span><strong id="rPersist" style="font-size:14px"></strong></div><div><span>Espacio usado</span><strong id="rUso" style="font-size:18px"></strong></div></div>
-<div id="rMsg"></div>
-<div class="cols2"><div><strong>Crear respaldo</strong>
-<input type="password" id="rPw" placeholder="Contraseña (mínimo 8 caracteres)" autocomplete="new-password"><input type="password" id="rPw2" placeholder="Repite la contraseña" autocomplete="new-password">
-<button id="rCrear" style="margin-top:6px">⬇ Crear y descargar respaldo</button></div>
-<div><strong>Restaurar respaldo</strong>
-<input type="password" id="rPwR" placeholder="Contraseña del respaldo" autocomplete="off">
-<label class="btn sec" style="margin-top:6px">Elegir archivo de respaldo<input type="file" id="fResp" accept=".lgbk"></label></div></div>
-<p style="margin-top:14px">Recomendación: haz un respaldo después de cada período y guárdalo fuera de esta computadora. Restaurar reemplaza los datos actuales.</p></section>
-</div>
-</main>
-<script src="config.js"></script><script src="jszip.min.js"></script><script src="motor.js"></script><script src="app.js"></script>
-</body></html>
+<div id="toast" hidden></div>
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/supabase.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
