@@ -44,6 +44,7 @@ async function inicio() {
   if (data.session || (!navigator.onLine && localStorage.getItem('usuario'))) return entrar();
   $('#login').hidden = false;
 }
+$('#verClave').onchange = e => $('#clave').type = e.target.checked ? 'text' : 'password';
 $('#formLogin').onsubmit = seguro(async e => {
   e.preventDefault();
   $('#errorLogin').textContent = '';
