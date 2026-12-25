@@ -47,11 +47,11 @@ async function inicio() {
 $('#formLogin').onsubmit = seguro(async e => {
   e.preventDefault();
   $('#errorLogin').textContent = '';
-  const email = $('#correo').value.trim().toLowerCase();
+  const u = $('#correo').value.trim().toLowerCase(), email = u.includes('@') ? u : u + '@actas.local';
   const { error } = await db.sb.auth.signInWithPassword({ email, password: $('#clave').value });
   if (error) return void ($('#errorLogin').textContent = 'No se pudo entrar: ' + error.message);
   const p = await db.sb.from('usuarios_permitidos').select('email');
-  if (p.error || !p.data.length) { await db.sb.auth.signOut(); return void ($('#errorLogin').textContent = p.error ? p.error.message : 'Este correo no está autorizado.'); }
+  if (p.error || !p.data.length) { await db.sb.auth.signOut(); return void ($('#errorLogin').textContent = p.error ? p.error.message : 'Este usuario no está autorizado.'); }
   if (localStorage.getItem('usuario') && localStorage.getItem('usuario') !== email) await db.vaciar();
   localStorage.setItem('usuario', email);
   $('#clave').value = '';
@@ -329,6 +329,40 @@ async function pintarPlantillas() {
 }
 $('#sincronizar').onclick = () => sync(true);
 $('#descargarReinc').onclick = seguro(async () => bajar(await A.excelReincidencias(db.D.historial), 'Reincidencias menos 30 dias LGB.xlsx'));
+
+// ---------- usuarios ----------
+const rpc = async (fn, args) => { const { data, error } = await db.sb.rpc(fn, args); if (error) throw new Error(error.message); return data; };
+const corto = e => e.replace('@actas.local', '');
+async function pintarUsuarios() {
+  const yo = localStorage.getItem('usuario');
+  const r = navigator.onLine ? await db.sb.from('usuarios_permitidos').select('email,rol') : null;
+  const admin = !!r?.data?.some(x => x.email === yo && x.rol === 'admin');
+  $('#admin').hidden = !admin;
+  if (!admin) return;
+  const lista = await rpc('admin_listar_usuarios');
+  $('#usuarios').innerHTML = `<h2>Usuarios</h2><div class="tabla"><table><tr><th>Usuario</th><th>Rol</th><th></th></tr>${lista.map(x => `<tr><td>${h(corto(x.email))}</td><td>${h(x.rol)}</td><td><button data-clave="${h(x.email)}">Cambiar clave</button>${x.email === yo ? '' : `<button data-borrar="${h(x.email)}">Eliminar</button>`}</td></tr>`).join('')}</table></div>`;
+  $$('[data-clave]').forEach(b => b.onclick = seguro(async () => {
+    const clave = prompt(`Nueva contraseña para ${corto(b.dataset.clave)} (mínimo 8 caracteres)`);
+    if (!clave) return;
+    await rpc('admin_cambiar_clave', { p_email: b.dataset.clave, p_clave: clave }); toast('Contraseña cambiada');
+  }));
+  $$('[data-borrar]').forEach(b => b.onclick = seguro(async () => {
+    if (!confirm(`¿Eliminar a ${corto(b.dataset.borrar)}?`)) return;
+    await rpc('admin_eliminar_usuario', { p_email: b.dataset.borrar }); await pintarUsuarios();
+  }));
+}
+$('#formUsuario').onsubmit = seguro(async e => {
+  e.preventDefault();
+  await rpc('admin_crear_usuario', { p_usuario: $('#uNombre').value.trim(), p_clave: $('#uClave').value, p_rol: $('#uRol').value });
+  e.target.reset(); toast('Usuario creado'); await pintarUsuarios();
+});
+$('#formMiClave').onsubmit = seguro(async e => {
+  e.preventDefault();
+  const { error } = await db.sb.auth.updateUser({ password: $('#miClave').value });
+  if (error) throw new Error(error.message);
+  e.target.reset(); toast('Tu contraseña se cambió');
+});
+$('[data-v=ajustes]').addEventListener('click', seguro(pintarUsuarios));
 
 function refrescar() { pintarKpi(); pintarHistorial(); pintarPlantillas(); }
 inicio().catch(e => toast(e.message, 9000));

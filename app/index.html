@@ -16,7 +16,7 @@
 <section id="login" class="caja" hidden>
   <h2>Entrar</h2>
   <form id="formLogin">
-    <label>Correo <input type="email" id="correo" required autocomplete="username"></label>
+    <label>Usuario <input type="text" id="correo" required autocomplete="username" autocapitalize="none" spellcheck="false"></label>
     <label>Contraseña <input type="password" id="clave" required autocomplete="current-password"></label>
     <button class="primario">Entrar</button>
     <p id="errorLogin" class="error"></p>
@@ -75,6 +75,21 @@
       <p>Sube una acta real de cada tipo. Se le quitan las hojas ocultas y se guarda en tu Supabase (no en GitHub).</p>
       <label>Plantillas <input type="file" id="plantillas" accept=".xlsx" multiple></label>
       <p id="estadoPlantillas"></p>
+    </div>
+    <form id="formMiClave" class="caja">
+      <h2>Cambiar mi contraseña</h2>
+      <label>Nueva contraseña <input type="password" id="miClave" minlength="8" required autocomplete="new-password"></label>
+      <button class="primario">Cambiar</button>
+    </form>
+    <div id="admin" hidden>
+      <form id="formUsuario" class="caja">
+        <h2>Crear usuario</h2>
+        <label>Usuario <input type="text" id="uNombre" minlength="3" required autocapitalize="none" autocomplete="off"></label>
+        <label>Contraseña <input type="password" id="uClave" minlength="8" required autocomplete="new-password"></label>
+        <label>Rol <select id="uRol"><option value="usuario">Usuario</option><option value="admin">Administrador</option></select></label>
+        <button class="primario">Crear</button>
+      </form>
+      <div id="usuarios" class="caja"></div>
     </div>
     <div class="caja">
       <h2>Datos</h2>
